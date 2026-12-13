@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+demo-data.json*
+
+.vercel/
+.env.*
+!.env.example
+*.log
+*.pem
+.DS_Store

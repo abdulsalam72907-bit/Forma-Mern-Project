@@ -1,0 +1,246 @@
+.finderLink {
+  margin-left: 28px;
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.studioBanner {
+  background: #533f32;
+}
+.setArea {
+  background: #ede9df;
+}
+.setArea .three {
+  row-gap: 48px;
+}
+.set img {
+  aspect-ratio: 1.45;
+}
+.set h3 {
+  margin-bottom: 6px;
+}
+.set p {
+  max-width: 38ch;
+  margin: 0;
+}
+.chips button {
+  padding: 9px 16px;
+  border-radius: 28px;
+  border: 1px solid #7b71594f;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.setArea .chips {
+  margin: 0 0 34px;
+}
+.planner > .duo {
+  margin-top: 25px;
+}
+.planner .duo img {
+  aspect-ratio: 1.4;
+}
+.planner .duo p {
+  margin-bottom: 14px;
+}
+.choice {
+  display: grid;
+  grid-template-columns: 24% minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid #d8d1c7;
+  align-items: center;
+}
+.choice img,
+.samples img {
+  aspect-ratio: 1;
+}
+.choice select {
+  padding: 10px;
+  font-size: 13px;
+}
+.choice p {
+  margin: 5px 0 12px;
+}
+.choice a {
+  font-size: 18px;
+  font-weight: 650;
+}
+.estimate {
+  position: sticky;
+  top: 20px;
+}
+.estimate label {
+  margin: 10px 0;
+}
+.estimate h3 {
+  margin-top: 30px;
+}
+.estimate progress,
+.city progress {
+  width: 100%;
+  max-width: none;
+  height: 10px;
+  accent-color: #775838;
+}
+.estimate .underline {
+  margin-top: 20px;
+}
+.outline {
+  background: none;
+  color: inherit;
+  border: 1px solid;
+}
+.samples {
+  display: flex;
+  gap: 14px;
+}
+.samples img {
+  width: 18%;
+}
+.quiz > img {
+  height: 65vh;
+  min-height: 400px;
+}
+.answer {
+  width: 100%;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  font-size: 17px;
+}
+.answer:hover {
+  background: #ece5db;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+.help {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+}
+.help details {
+  padding: 23px 0;
+}
+.help summary {
+  font-size: 17px;
+  font-weight: 600;
+}
+.bubble {
+  background: #faf8f2;
+  padding: 17px;
+  margin: 20px 12% 20px 0;
+}
+.bubble p {
+  white-space: pre-wrap;
+}
+.staff {
+  margin: 20px 0 20px 12%;
+  background: #e0e6d8;
+}
+.dashboard details form {
+  margin-top: 18px;
+}
+.dashboard .pipeline {
+  margin-top: 16px;
+}
+.city {
+  margin: 22px 0;
+  text-transform: capitalize;
+}
+.stats .panel {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1021px) and (max-width: 1350px) {
+  nav {
+    gap: 1.4vw;
+  }
+  .authLink span {
+    display: none;
+  }
+}
+@media (max-width: 1020px) {
+  .estimate {
+    position: static;
+  }
+  .choice img {
+    max-width: 165px;
+  }
+}
+@media (max-width: 700px) {
+  .help {
+    grid-template-columns: 1fr;
+  }
+  .setArea .three {
+    row-gap: 30px;
+  }
+  .quiz > img {
+    min-height: 0;
+    height: 250px;
+  }
+  .finderLink {
+    display: flex;
+    margin: 25px 0 0;
+  }
+  .choice {
+    gap: 10px;
+  }
+  .choice a {
+    font-size: 15px;
+  }
+  .choice select {
+    font-size: 12px;
+  }
+  .planner .duo {
+    margin-bottom: 20px;
+  }
+  .setArea .chips {
+    margin-top: 4px;
+  }
+  .dashboard .chips {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .dashboard .chips button {
+    padding: 7px 12px;
+  }
+  .planner .columns > div {
+    min-width: 0;
+  }
+}
+@media print {
+  .dashboard aside,
+  .planner button,
+  .dashboard button,
+  .planner > a,
+  .planner .duo img {
+    display: none;
+  }
+  .dashboard,
+  .planner .duo {
+    display: block;
+  }
+  .choice {
+    break-inside: avoid;
+  }
+  .estimate {
+    position: static;
+  }
+  .choice img {
+    max-height: 70px;
+    width: auto;
+  }
+  .planner section {
+    padding: 0;
+  }
+}
+@media (min-width: 701px) {
+  .story h3 {
+    line-height: 1.12;
+  }
+  .story img {
+    transition: filter 0.3s;
+  }
+  .story:hover img {
+    filter: brightness(0.9);
+  }
+}

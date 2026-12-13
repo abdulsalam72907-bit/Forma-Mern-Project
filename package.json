@@ -1,0 +1,20 @@
+{
+ "name": "forma-fullstack",
+ "version": "1.0.0",
+ "private": true,
+ "workspaces": [
+  "frontend",
+  "backend"
+ ],
+ "scripts": {
+  "dev": "node launch.mjs",
+  "frontend": "npm run dev -w frontend",
+  "backend": "npm run demo -w backend",
+  "api": "npm run dev -w backend",
+  "build": "npm run build -w frontend",
+  "demo": "npm run build && npm run backend",
+  "start": "npm run start -w backend",
+  "test": "npm test -w backend"
+ },
+ "type": "module"
+}
