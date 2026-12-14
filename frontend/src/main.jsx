@@ -90,8 +90,14 @@ function App() {
       events.clear();
       login(null);
     }
-    const result = await r.json();
-    if (!r.ok) throw Error(result.error || "Please try again");
+    const responseText = await r.text();
+    let result;
+    try {
+      result = responseText ? JSON.parse(responseText) : {};
+    } catch {
+      throw Error(`API returned an invalid response (${r.status}). Check that the FORMA backend is running on port 4000.`);
+    }
+    if (!r.ok) throw Error(result.error || result.message || `API request failed (${r.status})`);
     return result;
   }
   async function refresh() {

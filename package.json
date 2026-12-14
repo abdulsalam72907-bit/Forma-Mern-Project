@@ -8,6 +8,7 @@
  ],
  "scripts": {
   "dev": "node launch.mjs",
+  "dev:atlas": "node launch-atlas.mjs",
   "frontend": "npm run dev -w frontend",
   "backend": "npm run demo -w backend",
   "api": "npm run dev -w backend",

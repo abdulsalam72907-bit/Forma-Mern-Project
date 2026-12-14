@@ -1,6 +1,9 @@
 import {fileURLToPath} from "node:url";
 import { registerServices } from "./services.js";
-import "dotenv/config";
+import dotenv from "dotenv";
+// Load local backend settings from backend/.env; also support a project-root .env.
+// Existing Vercel/system environment variables take precedence.
+dotenv.config({ path: [fileURLToPath(new URL("./.env", import.meta.url)), fileURLToPath(new URL("../.env", import.meta.url))] });
 import express from "express";
 import mongoose from "mongoose";
 import helmet from "helmet";
@@ -19,6 +22,8 @@ if (!key || key.length < 32) throw Error("Set JWT_SECRET (32+ characters)");
 const { User, Product, Order, transaction, Board, Request, feedback, desk } =
   await import(process.env.DEMO === "1" ? "./demo.js" : "./mongo.js");
 const app = express();
+app.get("/", (_req, res) => res.json({ name: "FORMA API", status: "ok", health: "/health", products: "/api/products" }));
+app.get("/api", (_req, res) => res.json({ endpoints: ["/api/products", "/api/auth/login", "/api/auth/register", "/api/orders", "/api/consultations"] }));
 if(process.env.VERCEL)app.set("trust proxy",1);
 app.use(
   helmet({
