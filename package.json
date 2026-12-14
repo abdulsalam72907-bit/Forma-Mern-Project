@@ -16,5 +16,8 @@
   "start": "npm run start -w backend",
   "test": "npm test -w backend"
  },
- "type": "module"
+ "type": "module",
+ "dependencies": {
+  "dotenv": "^18.0.10"
+ }
 }
