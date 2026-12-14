@@ -45,18 +45,23 @@ const seed=products.filter(p=>fresh||p.seedKey).map(p=>({...p,seedKey:p.seedKey|
 const keys=await Product.distinct('seedKey')
 const missing=seed.filter(p=>!keys.includes(p.seedKey))
 if(missing.length)await Product.bulkWrite(missing.map(p=>({updateOne:{filter:{seedKey:p.seedKey},update:{$setOnInsert:p},upsert:true}})))
-if (ADMIN_EMAIL && ADMIN_PASSWORD?.length >= 10 && !await User.exists({email:ADMIN_EMAIL.toLowerCase()}))
-  await User.updateOne(
-    { email: ADMIN_EMAIL.toLowerCase() },
-    {
-      $setOnInsert: {
-        name: "Studio",
-        admin: true,
-        hash: await bcrypt.hash(ADMIN_PASSWORD, 12),
-      },
+// Keep the single configured studio-admin account in sync with Vercel/local env.
+// This intentionally updates the existing hash too, so changing ADMIN_PASSWORD
+// resets the password for an account that was already created on an earlier deploy.
+if (!ADMIN_EMAIL || !/^\S+@\S+\.\S+$/.test(ADMIN_EMAIL) || !ADMIN_PASSWORD || ADMIN_PASSWORD.length < 10 || Buffer.byteLength(ADMIN_PASSWORD) > 72)
+  throw new Error("Set a valid ADMIN_EMAIL and an ADMIN_PASSWORD of 10-72 bytes");
+await User.updateOne(
+  { email: ADMIN_EMAIL.trim().toLowerCase() },
+  {
+    $set: {
+      name: "Studio",
+      email: ADMIN_EMAIL.trim().toLowerCase(),
+      admin: true,
+      hash: await bcrypt.hash(ADMIN_PASSWORD, 12),
     },
-    { upsert: true },
-  );
+  },
+  { upsert: true },
+);
 export { User, Product, Order };
 export const transaction = (fn) => mongoose.connection.transaction(fn);
 export const Request = mongoose.model(
